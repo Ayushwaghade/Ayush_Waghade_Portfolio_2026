@@ -12,7 +12,7 @@ export interface PersonaPreset {
 export const PERSONA_PRESETS: PersonaPreset[] = [
   {
     id: 'ai-agents',
-    label: '⚡ AI & Multi-Agent Systems',
+    label: 'AI & Multi-Agent Systems',
     iconName: 'Cpu',
     description: 'Specializes in LLM orchestration, FAISS vector search, and autonomous intent pipelines.',
     query: 'Looking for an AI / Machine Learning Engineer with Python, Gemini/LLM experience, and vector databases.',
@@ -30,7 +30,7 @@ export const PERSONA_PRESETS: PersonaPreset[] = [
   },
   {
     id: 'fullstack-realtime',
-    label: '🚀 Full Stack & Real-Time Web',
+    label: 'Full Stack & Real-Time Web',
     iconName: 'Layers',
     description: 'Expertise in React, Node.js, WebSockets, and low-latency interactive applications.',
     query: 'Need a Full Stack MERN engineer experienced with React, Node.js, WebSockets, and Monaco editor.',
@@ -48,7 +48,7 @@ export const PERSONA_PRESETS: PersonaPreset[] = [
   },
   {
     id: 'founding-engineer',
-    label: '🔥 Founding Engineer (0-to-1)',
+    label: 'Founding Engineer (0-to-1)',
     iconName: 'Rocket',
     description: 'Scrappy builder with 2x National Hackathon championships capable of shipping MVPs fast.',
     query: 'Hiring a founding developer who can own the product end-to-end, build fast MVPs, and adapt quickly.',
@@ -66,7 +66,7 @@ export const PERSONA_PRESETS: PersonaPreset[] = [
   },
   {
     id: 'backend-apis',
-    label: '🛡️ Backend & High-Scale APIs',
+    label: 'Backend & High-Scale APIs',
     iconName: 'Server',
     description: 'Deep focus on async FastAPI, Node.js, SQL/NoSQL schema design, and robust API reliability.',
     query: 'Backend Engineer proficient in Python, Node.js, PostgreSQL/MongoDB, and RESTful architectures.',

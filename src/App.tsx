@@ -12,16 +12,13 @@ import { parseIntent } from './lib/api';
 
 import { Header } from './components/Header';
 import { HeroPrompt } from './components/HeroPrompt';
-import { BioSection } from './components/BioSection';
+import { SystemArchitectureInspector } from './components/SystemArchitectureInspector';
 import { ProjectsGrid } from './components/ProjectsGrid';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { ExperienceSection } from './components/ExperienceSection';
 import { AchievementsSection } from './components/AchievementsSection';
 import { DynamicCTA } from './components/DynamicCTA';
 import { AIReasoningDrawer } from './components/AIReasoningDrawer';
-import { CinematicLoader } from './components/CinematicLoader';
-import { LivingAuroraCanvas } from './components/LivingAuroraCanvas';
-import { Terminal, Sparkles } from 'lucide-react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
@@ -30,8 +27,9 @@ export function App() {
   const [latencyMs, setLatencyMs] = useState(12);
   const [engine, setEngine] = useState<string>('Client-Side Instant Heuristic');
   const [isInspectorOpen, setIsInspectorOpen] = useState(false);
+  const [filter, setFilter] = useState<'all' | 'fullstack' | 'ai-ml'>('all');
 
-  // Initial default intent (General Full Stack & Machine Learning)
+  // Grounded default intent profile
   const defaultIntent: ParsedIntent = useMemo(
     () => ({
       role: 'Full Stack & Machine Learning Engineer',
@@ -39,8 +37,8 @@ export function App() {
       companyStage: 'Growth / Scaleup',
       tone: 'systematic & technical',
       targetStack: ['React', 'Node.js', 'Python', 'FastAPI', 'Gemini AI', 'WebSockets'],
-      keyFocus: ['Full-Stack MERN Architecture', 'AI & Intent Pipelines', 'Real-Time WebSockets'],
-      intentSummary: 'Default profile showcasing end-to-end full stack and machine learning projects.',
+      keyFocus: ['Full-Stack Architecture', 'AI & Intent Pipelines', 'Real-Time WebSockets'],
+      intentSummary: 'Engineered full-stack applications, real-time collaboration engines, and machine learning pipelines.',
       confidence: 1.0,
       isCustomQuery: false,
     }),
@@ -55,15 +53,15 @@ export function App() {
     return scoreProjects(portfolioData.projects, intent);
   }, [intent]);
 
-  // Buttery-smooth inertial scroll across the entire website via Lenis
+  // Inertial smooth scroll via Lenis
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // luxury exponential ease-out
+      duration: 1.0,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.92,
+      wheelMultiplier: 0.95,
       touchMultiplier: 1.5,
       infinite: false,
     });
@@ -75,10 +73,9 @@ export function App() {
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
     }
-
     rafId = requestAnimationFrame(raf);
 
-    // Smoothly intercept in-page hash links with Lenis
+    // Smoothly handle hash link jumps
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest('a');
       if (!target) return;
@@ -88,8 +85,8 @@ export function App() {
         if (targetElement) {
           e.preventDefault();
           lenis.scrollTo(targetElement as HTMLElement, {
-            offset: -76,
-            duration: 1.2,
+            offset: -60,
+            duration: 1.0,
           });
         }
       }
@@ -105,27 +102,7 @@ export function App() {
     };
   }, []);
 
-  // Smoothly scroll user down to the dynamic transformation hub (starts at Executive Summary & Bio)
-  const scrollToResults = useCallback(() => {
-    setTimeout(() => {
-      const el = document.getElementById('transformation-hub');
-      if (el) {
-        if ((window as any).lenis) {
-          (window as any).lenis.scrollTo(el, { offset: -76, duration: 1.2 });
-        } else {
-          const navHeight = 76;
-          const elementPosition = el.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth',
-          });
-        }
-      }
-    }, 80);
-  }, []);
-
-  // Network call to backend AI API
+  // Backend intent parsing call with fallback
   const fetchBackendIntent = useCallback(async (targetQuery: string) => {
     if (!targetQuery.trim()) return;
     try {
@@ -134,17 +111,16 @@ export function App() {
       setLatencyMs(response.latencyMs);
       setEngine(response.engine);
     } catch (err) {
-      // Graceful fallback already handled by parseIntent
+      // Fallback already handled inside parseIntent
     }
   }, []);
 
-  // Handle query input changes with instant UI updates + debounced backend calls
+  // Handle query input changes with instant heuristic + debounced backend query
   const handleQueryChange = useCallback(
     (newQuery: string, immediate: boolean = false) => {
       setQuery(newQuery);
       serializeQueryToUrl(newQuery);
 
-      // Cancel any pending debounced backend call
       if (debounceTimerRef.current) {
         clearTimeout(debounceTimerRef.current);
         debounceTimerRef.current = null;
@@ -153,30 +129,28 @@ export function App() {
       if (!newQuery.trim()) {
         setIntent(defaultIntent);
         setLatencyMs(2);
-        setEngine('Default Profile Cache');
+        setEngine('Default Profile');
         return;
       }
 
-      // 1. Instant client-side score update (<5ms) — Zero network calls, zero quota used
+      // Instant client-side score update (<5ms)
       const instantIntent = parseIntentClientSide(newQuery);
       setIntent(instantIntent);
       setLatencyMs(3);
       setEngine('Client-Side Instant Heuristic');
 
-      // 2. Only query Gemini backend after user stops typing (700ms) or on Enter/Paste (immediate)
       if (immediate) {
         fetchBackendIntent(newQuery);
-        scrollToResults();
       } else {
         debounceTimerRef.current = setTimeout(() => {
           fetchBackendIntent(newQuery);
         }, 700);
       }
     },
-    [defaultIntent, fetchBackendIntent, scrollToResults]
+    [defaultIntent, fetchBackendIntent]
   );
 
-  // Handle 1-click persona preset selection (zero backend calls required + auto-scroll)
+  // Handle 1-click persona selection
   const handleSelectPersona = useCallback(
     (personaId: string) => {
       if (debounceTimerRef.current) {
@@ -190,13 +164,12 @@ export function App() {
       serializeQueryToUrl(preset.query);
       setIntent({ ...preset.intent, isCustomQuery: true });
       setLatencyMs(4);
-      setEngine('Pre-Compiled Edge Vector Cache (0ms)');
-      scrollToResults();
+      setEngine('Preset Edge Intent');
     },
-    [scrollToResults]
+    []
   );
 
-  // Reset to default portfolio state
+  // Reset to default state
   const handleReset = useCallback(() => {
     if (debounceTimerRef.current) {
       clearTimeout(debounceTimerRef.current);
@@ -206,10 +179,10 @@ export function App() {
     serializeQueryToUrl('');
     setIntent(defaultIntent);
     setLatencyMs(2);
-    setEngine('Default Profile Cache');
+    setEngine('Default Profile');
   }, [defaultIntent]);
 
-  // Check URL on initial load for shared state (e.g. ?q=ai-engineer)
+  // Check URL on load
   useEffect(() => {
     const urlQuery = readQueryFromUrl();
     if (urlQuery) {
@@ -218,103 +191,73 @@ export function App() {
   }, [handleQueryChange]);
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary selection:bg-accent-bg selection:text-accent relative font-body">
-      {/* 1. Cinematic Dual-Curtain Initial Reveal */}
-      <CinematicLoader />
+    <div className="min-h-screen bg-bg text-text-primary selection:bg-text-primary selection:text-bg font-sans transition-colors antialiased">
+      {/* 1. Header: Clean, minimalist, editorial */}
+      <Header />
 
-      {/* Interactive Living Aurora & Neural Constellation Canvas */}
-      <LivingAuroraCanvas />
-
-      {/* Main Header */}
-      <Header
-        intent={intent}
-        latencyMs={latencyMs}
-        engine={engine}
-        onReset={handleReset}
-        onToggleInspector={() => setIsInspectorOpen((prev) => !prev)}
-        isInspectorOpen={isInspectorOpen}
-      />
-
-      <main className="relative z-10 pb-20">
-        {/* Hero with Prompt Input & Persona Chips */}
+      <main>
+        {/* 2. Hero: Direct, honest headline, prompt search & role presets for calibration */}
         <HeroPrompt
           currentQuery={query}
           intent={intent}
-          latencyMs={latencyMs}
-          engine={engine}
           onQueryChange={handleQueryChange}
           onSelectPersona={handleSelectPersona}
           onReset={handleReset}
+          onOpenInspector={() => setIsInspectorOpen(true)}
         />
 
-        {/* Dynamic Bio Section (Re-framed around recruiter query) */}
-        <BioSection profile={portfolioData} intent={intent} />
+        {/* 3. Give it one thing worth looking at: Interactive System Architecture Explorer */}
+        <SystemArchitectureInspector />
 
-        {/* Projects Grid (Framer Motion Physics Re-ranking + Transformation Notice HUD) */}
+        {/* 4. Selected Work: Dynamic project re-ranking based on role intent, zero scroll hijacking */}
         <ProjectsGrid
           projects={portfolioData.projects}
           scores={projectScores}
           intent={intent}
-          latencyMs={latencyMs}
-          engine={engine}
-          onReset={handleReset}
+          filter={filter}
         />
 
-        {/* Adaptive Skills Matrix */}
+        {/* 5. Technical Stack: Highlights skills tailored to parsed role */}
         <SkillsMatrix categories={portfolioData.skills} intent={intent} />
 
-        {/* Hands-on Work Experience */}
+        {/* 6. Work Experience: Clean timeline, honest bullets, highlights matching domain */}
         <ExperienceSection experience={portfolioData.experience} intent={intent} />
 
-        {/* Competitive Proof: Hackathons & Certifications */}
+        {/* 7. Competitive Hackathons & Education */}
         <AchievementsSection
           achievements={portfolioData.achievements}
           certifications={portfolioData.certifications}
           education={portfolioData.education}
         />
 
-        {/* Context-Aware Closing & CTA */}
+        {/* 8. Contact: One clear CTA + direct details */}
         <DynamicCTA
-          intent={intent}
           email={portfolioData.email}
           phone={portfolioData.phone}
+          intent={intent}
         />
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border/70 bg-surface/80 backdrop-blur-md py-8 text-center text-xs text-text-muted font-mono relative z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      {/* 9. Minimalist Footer */}
+      <footer className="border-t border-border py-8 text-xs text-text-muted font-mono">
+        <div className="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div>
-            © {new Date().getFullYear()} Ayush Waghade • Engineered with Vite, React & Framer Motion
+            © {new Date().getFullYear()} Ayush Waghade • Software Engineer
           </div>
-          <div className="flex items-center gap-3 text-text-muted">
-            <span>Adaptive Intent Re-ranking</span>
+          <div className="flex items-center gap-3">
+            <span>Nagpur, Maharashtra, India</span>
             <span>•</span>
             <button
               onClick={() => setIsInspectorOpen(true)}
-              className="text-cognac hover:underline flex items-center gap-1 font-medium"
+              className="text-text-secondary hover:text-text-primary underline cursor-pointer"
             >
-              <Terminal className="w-3.5 h-3.5" />
-              <span>Inspect AI</span>
+              Inspect AI Reasoning ({latencyMs}ms)
             </button>
           </div>
         </div>
       </footer>
 
-      {/* Floating Inspector Trigger Button (Bottom Right) */}
-      <button
-        onClick={() => setIsInspectorOpen(true)}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full glass-panel-elevated hover:border-cognac/50 text-text-secondary hover:text-text-primary text-xs font-mono shadow-xl transition-all"
-        title="Inspect AI Reasoning & Latency"
-      >
-        <Terminal className="w-4 h-4 text-cognac" />
-        <span className="hidden sm:inline">Inspect AI</span>
-        <span className="px-1.5 py-0.2 bg-cognac/10 border border-cognac/30 rounded text-[10px] text-cognac font-medium">
-          {latencyMs}ms
-        </span>
-      </button>
-
-      {/* AI Reasoning Terminal Drawer */}
+      {/* AI Intent & Reasoning Drawer */}
       <AIReasoningDrawer
         isOpen={isInspectorOpen}
         onClose={() => setIsInspectorOpen(false)}

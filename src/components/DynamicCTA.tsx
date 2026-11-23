@@ -1,118 +1,101 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Phone, Github, Linkedin, Copy, Check, ArrowRight, Sparkles } from 'lucide-react';
+import { Mail, Check, Copy, ArrowUpRight } from 'lucide-react';
 import { ParsedIntent } from '../types/portfolio';
-import { generateAdaptiveCTA } from '../lib/adaptiveEngine';
 
 interface DynamicCTAProps {
-  intent: ParsedIntent;
   email: string;
   phone: string;
+  intent?: ParsedIntent;
 }
 
-export const DynamicCTA: React.FC<DynamicCTAProps> = ({ intent, email, phone }) => {
+export const DynamicCTA: React.FC<DynamicCTAProps> = ({ email, phone, intent }) => {
   const [copied, setCopied] = useState(false);
-  const cta = generateAdaptiveCTA(intent);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2400);
+    } catch (e) {}
   };
 
-  const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(
-    cta.subject || 'Engineering Role Discussion - Ayush Waghade'
-  )}&body=${encodeURIComponent(
-    `Hi Ayush,\r\n\r\nI reviewed your adaptive portfolio for the ${intent.role} position. We'd love to discuss next steps.\r\n\r\nBest regards,`
-  )}`;
+  const subject = intent?.isCustomQuery
+    ? `Engineering Opportunity: ${intent.role} — Ayush Waghade`
+    : 'Engineering Opportunity — Ayush Waghade';
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.1, margin: "-40px" }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      style={{ willChange: 'transform, opacity' }}
-      className="max-w-6xl mx-auto px-4 sm:px-6 py-16"
-      id="contact"
-    >
-      <div className="glass-panel rounded-2xl p-8 sm:p-12 text-center relative overflow-hidden">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cognac/10 border border-cognac/30 text-xs text-cognac mb-6 font-mono font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-cognac" />
-          <span>Context-Aware Call to Action</span>
-        </div>
+    <section className="py-16 text-left" id="contact">
+      <div className="max-w-4xl mx-auto px-6">
+        <div className="border border-border bg-surface rounded-md p-6 sm:p-8">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-2xl sm:text-3xl text-text-primary font-normal tracking-tight">
+              Get in touch
+            </h2>
 
-        <h2 className="text-2xl sm:text-4xl font-heading font-semibold text-text-primary tracking-tight max-w-2xl mx-auto mb-4 leading-tight">
-          {cta.headline}
-        </h2>
+            <p className="mt-3 text-sm sm:text-base text-text-secondary leading-relaxed font-sans">
+              I am open to full-time software engineering roles and production projects.
+              {intent?.isCustomQuery
+                ? ` I'd be excited to discuss how my experience aligns with your ${intent.role} opening.`
+                : ' Whether you need to build low-latency backend infrastructure, collaborative web applications, or applied ML pipelines, my inbox is open.'}
+            </p>
 
-        <p className="text-sm sm:text-base text-text-secondary max-w-xl mx-auto mb-8 font-normal leading-relaxed">
-          Whether you need an autonomous agent pipeline, a sub-50ms collaborative platform, or a fast 0-to-1 builder, I am ready to ship.
-        </p>
+            {/* One primary button + simple copy helper */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}
+                className="px-4 py-2 text-sm font-medium bg-text-primary text-bg rounded hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+              >
+                <Mail className="w-4 h-4" />
+                Send an email
+              </a>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-          <a
-            href={mailtoUrl}
-            onClick={handleCopyEmail}
-            title="Open email composer (also copies email address to clipboard)"
-            className="cta-primary-button inline-flex items-center gap-2 cursor-pointer shadow-md"
-          >
-            <Mail className="w-4 h-4" />
-            <span>{copied ? 'Email Copied & Opening Mail' : cta.buttonText}</span>
-            <ArrowRight className="w-4 h-4 ml-0.5" />
-          </a>
+              <button
+                onClick={handleCopyEmail}
+                className="px-3.5 py-2 text-xs font-mono text-text-secondary hover:text-text-primary bg-surface-raised border border-border rounded transition-colors inline-flex items-center gap-1.5"
+                title="Copy email address to clipboard"
+              >
+                {copied ? <Check className="w-3.5 h-3.5 text-text-primary" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copied ? 'Copied to clipboard' : email}</span>
+              </button>
+            </div>
 
-          <button
-            onClick={handleCopyEmail}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl glass-panel hover:border-glass-border-active text-text-primary border border-glass-border text-sm font-medium transition-all shadow-sm"
-          >
-            {copied ? <Check className="w-4 h-4 text-sage" /> : <Copy className="w-4 h-4 text-text-muted" />}
-            <span>{copied ? 'Email Copied!' : 'Copy Email Address'}</span>
-          </button>
-        </div>
-
-        {/* Contact details footer */}
-        <div className="flex flex-wrap items-center justify-center gap-6 pt-8 border-t border-border/70 text-xs sm:text-sm text-text-muted font-mono">
-          <a
-            href={mailtoUrl}
-            onClick={handleCopyEmail}
-            title="Click to email (also copies to clipboard)"
-            className="flex items-center gap-2 hover:text-cognac transition-colors"
-          >
-            <Mail className="w-4 h-4 text-text-muted" />
-            <span>{email}</span>
-          </a>
-          <span className="text-border-active">•</span>
-          <a
-            href={`tel:${phone.replace(/\s+/g, '')}`}
-            className="flex items-center gap-2 hover:text-cognac transition-colors"
-          >
-            <Phone className="w-4 h-4 text-text-muted" />
-            <span>{phone}</span>
-          </a>
-          <span className="text-border-active">•</span>
-          <a
-            href="https://www.linkedin.com/in/ayush-waghade-52271517a/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-cognac transition-colors"
-          >
-            <Linkedin className="w-4 h-4" />
-            <span>LinkedIn</span>
-          </a>
-          <span className="text-border-active">•</span>
-          <a
-            href="https://github.com/ayushwaghade"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-cognac transition-colors"
-          >
-            <Github className="w-4 h-4" />
-            <span>GitHub</span>
-          </a>
+            {/* Direct details */}
+            <div className="mt-8 pt-6 border-t border-border flex flex-wrap items-center gap-6 text-xs font-mono text-text-muted">
+              <div>
+                <span>Phone: </span>
+                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-text-secondary hover:text-text-primary">
+                  {phone}
+                </a>
+              </div>
+              <span>•</span>
+              <div>
+                <span>Location: </span>
+                <span className="text-text-secondary">Maharashtra, India</span>
+              </div>
+              <span>•</span>
+              <a
+                href="https://github.com/ayushwaghade"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 text-text-secondary hover:text-text-primary"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3 h-3 text-text-muted" />
+              </a>
+              <span>•</span>
+              <a
+                href="https://www.linkedin.com/in/ayush-waghade-52271517a/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 text-text-secondary hover:text-text-primary"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3 h-3 text-text-muted" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 };

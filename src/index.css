@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,113 +8,94 @@
   :root {
     color-scheme: light;
 
-    /* ── Light Editorial Cream Palette (Default) ───────────── */
-    --bg: #faf7f2;              /* Warm silky white-cream canvas */
-    --surface: #ffffff;         /* Pure crisp ivory white card */
-    --surface-raised: #f3ede4;  /* Warm cream step-up for badges, inputs */
-    --surface-overlay: #eae2d7; /* Highest elevation for modals & drawers */
+    /* ── Editorial Paper Palette (Light) ── */
+    --bg: #fbfbf9;
+    --surface: #ffffff;
+    --surface-raised: #f3f3ee;
+    --surface-overlay: #eaeae4;
 
-    /* ── Bold Frosted Glass Engine (Light) ─────────────────── */
-    --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.35) 100%);
-    --glass-bg-elevated: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.52) 100%);
-    --glass-border: rgba(255, 255, 255, 0.80);
-    --glass-border-active: rgba(158, 94, 56, 0.65);
-    --glass-specular: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 1px 0 rgba(180, 140, 110, 0.15);
-    --glass-shadow: 0 16px 36px -8px rgba(120, 80, 50, 0.12), 0 4px 12px -2px rgba(120, 80, 50, 0.06);
+    /* ── Solid Clean Card Styles (No fake glass / no glow) ── */
+    --glass-bg: #ffffff;
+    --glass-bg-elevated: #f8f8f6;
+    --glass-border: #e6e5df;
+    --glass-border-active: #1c1917;
+    --glass-specular: none;
+    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 
-    /* ── Borders ────────────────────────────────────────────── */
-    --border: #e7ddd2;          /* Warm linen/bistre subtle border */
-    --border-active: #cbb8a6;   /* Warm tan/sand focus border */
+    /* ── Crisp Borders (4-point alignment) ── */
+    --border: #e6e5df;
+    --border-active: #a8a29e;
 
-    /* ── Typography — Espresso / Deep Roast Brown ───────────── */
-    --text-primary: #1c1613;    /* Deep espresso dark brown */
-    --text-secondary: #5c4d44;  /* Muted warm walnut brown */
-    --text-muted: #8c7a70;      /* Warm taupe metadata & labels */
-    --text-code: #2a201b;       /* Deep roasted brown for code */
+    /* ── High-Contrast Typography ── */
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --text-code: #27272a;
 
-    /* ── Expanded Warm Earth & Spice Palette (Light) ────────── */
-    --color-cognac: #9e5e38;       /* Rich Cognac Caramel */
-    --color-terracotta: #b84f32;   /* Terracotta Rust */
-    --color-honey: #b4721d;        /* Honey Amber Gold */
-    --color-plum: #7a466c;         /* Fig / Mulberry Plum */
-    --color-sage: #3f6848;         /* Herbal Sage / Matcha */
-    --color-walnut: #4a362a;       /* Deep Walnut */
+    /* ── Restrained Accents (No Purple Gradient) ── */
+    --color-cognac: #9a3412;
+    --color-terracotta: #c2410c;
+    --color-honey: #b45309;
+    --color-plum: #52525b;
+    --color-sage: #2e5a36;
+    --color-walnut: #292524;
 
-    /* ── Accents ────────────────────────────────────────────── */
-    --accent: #9e5e38;          /* Rich cognac/chestnut brown */
-    --accent-ai: #7a466c;       /* Fig/mulberry plum for AI/ML */
+    --accent: #18181b;
+    --accent-ai: #18181b;
+    --accent-bg: #f3f3ee;
+    --accent-border: #d4d4d8;
+    --accent-ai-bg: #f3f3ee;
+    --accent-ai-border: #d4d4d8;
 
-    /* ── Semantic ───────────────────────────────────────────── */
-    --semantic-success: #3f6848;/* Herbal Sage status */
-    --semantic-metric: #b4721d; /* Honey Amber metrics */
+    --semantic-success: #15803d;
+    --semantic-metric: #b45309;
 
-    /* ── Accent Transparency Layers ────────────────────────── */
-    --accent-bg: rgba(158, 94, 56, 0.09);
-    --accent-border: rgba(158, 94, 56, 0.28);
-    --accent-ai-bg: rgba(122, 70, 108, 0.09);
-    --accent-ai-border: rgba(122, 70, 108, 0.28);
-
-    /* ── Type Scale ────────────────────────────────────────── */
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-heading: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-heading: 'Newsreader', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-
-    /* ── Easing System ─────────────────────────────────────── */
-    --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
-    --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   }
 
   .dark {
     color-scheme: dark;
 
-    /* ── Dark Espresso Mocha Palette ───────────────────────── */
-    --bg: #120f0d;              /* Deep roasted dark brown canvas */
-    --surface: #1a1512;         /* Rich dark mocha/chocolate cards */
-    --surface-raised: #241e1a;  /* Elevated mocha for badges, code boxes */
-    --surface-overlay: #2e2621; /* Highest elevation for modals & drawers */
+    /* ── Basalt & Ink Palette (Dark) ── */
+    --bg: #0f0f11;
+    --surface: #17171a;
+    --surface-raised: #212126;
+    --surface-overlay: #2a2a30;
 
-    /* ── Bold Frosted Glass Engine (Dark) ──────────────────── */
-    --glass-bg: linear-gradient(135deg, rgba(38, 29, 24, 0.70) 0%, rgba(20, 15, 12, 0.45) 100%);
-    --glass-bg-elevated: linear-gradient(135deg, rgba(48, 37, 30, 0.82) 0%, rgba(26, 20, 16, 0.55) 100%);
-    --glass-border: rgba(255, 255, 255, 0.18);
-    --glass-border-active: rgba(212, 145, 93, 0.65);
-    --glass-specular: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.40);
-    --glass-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.65), 0 6px 16px -4px rgba(0, 0, 0, 0.40);
+    --glass-bg: #17171a;
+    --glass-bg-elevated: #212126;
+    --glass-border: #27272a;
+    --glass-border-active: #f4f4f5;
+    --glass-specular: none;
+    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 
-    /* ── Borders ────────────────────────────────────────────── */
-    --border: #2e2621;          /* Warm roasted brown border */
-    --border-active: #4a3c34;   /* Warm bistre/hazelnut focus border */
+    --border: #27272a;
+    --border-active: #52525b;
 
-    /* ── Typography — Silky White-Cream System ──────────────── */
-    --text-primary: #fdfbf7;    /* Silky warm white-cream */
-    --text-secondary: #b8a99e;  /* Warm ivory-taupe body text */
-    --text-muted: #7d6f66;      /* Warm mocha taupe metadata & labels */
-    --text-code: #ede4d8;       /* Warm cream for code */
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --text-code: #e4e4e7;
 
-    /* ── Expanded Warm Earth & Spice Palette (Dark) ─────────── */
-    --color-cognac: #d4915d;       /* Golden Caramel Cognac */
-    --color-terracotta: #e06d48;   /* Radiant Terracotta Rust */
-    --color-honey: #e8a745;        /* Honey Amber Gold */
-    --color-plum: #c276a6;         /* Radiant Fig / Mulberry Plum */
-    --color-sage: #6ca677;         /* Radiant Herbal Sage */
-    --color-walnut: #2a1f18;       /* Deep Espresso Walnut */
+    --color-cognac: #ea580c;
+    --color-terracotta: #f97316;
+    --color-honey: #d97706;
+    --color-plum: #a1a1aa;
+    --color-sage: #4ade80;
+    --color-walnut: #d4d4d8;
 
-    /* ── Accents ────────────────────────────────────────────── */
-    --accent: #d4915d;          /* Warm caramel bronze accent */
-    --accent-ai: #c276a6;       /* Fig/mulberry plum for AI/ML */
+    --accent: #fafafa;
+    --accent-ai: #fafafa;
+    --accent-bg: #212126;
+    --accent-border: #3f3f46;
+    --accent-ai-bg: #212126;
+    --accent-ai-border: #3f3f46;
 
-    /* ── Semantic ───────────────────────────────────────────── */
-    --semantic-success: #6ca677;/* Herbal Sage status */
-    --semantic-metric: #e8a745; /* Honey Amber metrics */
-
-    /* ── Accent Transparency Layers ────────────────────────── */
-    --accent-bg: rgba(212, 145, 93, 0.12);
-    --accent-border: rgba(212, 145, 93, 0.32);
-    --accent-ai-bg: rgba(194, 118, 166, 0.12);
-    --accent-ai-border: rgba(194, 118, 166, 0.32);
+    --semantic-success: #22c55e;
+    --semantic-metric: #f59e0b;
   }
 
   html {
@@ -129,152 +110,76 @@
     scroll-behavior: auto !important;
   }
 
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-
   body {
     background-color: var(--bg);
     color: var(--text-primary);
     font-family: var(--font-body);
     overflow-x: hidden;
-    transition: background-color 250ms ease, color 250ms ease;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3 {
     font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background: var(--accent-bg);
-    color: var(--accent);
+    background: var(--text-primary);
+    color: var(--bg);
   }
 }
 
-/* ── BOLD FROSTED GLASSMORPHISM ENGINE ── */
+/* ── SOLID RESTRAINED PANELS (No glows, no gradients) ── */
 .glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-specular);
-  -webkit-font-smoothing: antialiased;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .glass-panel-elevated {
-  background: var(--glass-bg-elevated);
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  border: 1px solid var(--glass-border-active);
-  box-shadow: var(--glass-shadow), var(--glass-specular);
-  -webkit-font-smoothing: antialiased;
+  background: var(--surface);
+  border: 1px solid var(--border-active);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
-/* Glassmorphism for floating dock */
-.glass-dock {
-  background: var(--glass-bg-elevated);
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-specular);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Standard Bold Glass Project Card */
 .project-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  border-radius: 18px;
-  box-shadow: var(--glass-shadow), var(--glass-specular);
-  transform: translateZ(0);
-  -webkit-font-smoothing: antialiased;
-  transition: border-color 220ms var(--ease-default), transform 220ms var(--ease-enter), box-shadow 220ms var(--ease-default);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color 150ms ease;
 }
 
 .project-card:hover {
-  border-color: var(--glass-border-active);
-  transform: translateY(-5px);
-  box-shadow: var(--glass-shadow), var(--glass-specular), 0 16px 36px -8px var(--accent-bg);
+  border-color: var(--text-primary);
 }
 
-/* Top-Ranked Card (Earned distinction, one-time shimmer on load) */
 .project-card--top-match {
-  background: var(--glass-bg-elevated);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1.5px solid var(--accent-border);
-  border-radius: 18px;
-  box-shadow: var(--glass-shadow), var(--glass-specular), 0 0 28px var(--accent-bg);
-  transform: translateZ(0);
-  -webkit-font-smoothing: antialiased;
-  background-image: linear-gradient(
-    90deg,
-    transparent 20%,
-    var(--accent-bg) 50%,
-    transparent 80%
-  );
-  background-size: 200% 100%;
-  animation: shimmer-once 0.8s ease-out 0.5s both;
-  transition: border-color 220ms var(--ease-default), transform 220ms var(--ease-enter), box-shadow 220ms var(--ease-default);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
-.project-card--top-match:hover {
-  border-color: var(--accent);
-  transform: translateY(-5px);
-  box-shadow: var(--glass-shadow), var(--glass-specular), 0 20px 44px -8px var(--accent-bg);
-}
-
-@keyframes shimmer-once {
-  from { background-position: -100% center; }
-  to   { background-position: 300% center; }
-}
-
-/* Dual Curtain Split Loader */
-.curtain-panel {
-  position: fixed;
-  left: 0;
-  width: 100%;
-  height: 50.5%;
-  background: var(--bg);
-  z-index: 9999;
-  will-change: transform;
-}
-.curtain-top {
-  top: 0;
-  border-bottom: 1px solid var(--border);
-}
-.curtain-bottom {
-  bottom: 0;
-  border-top: 1px solid var(--border);
-}
-
-/* Primary CTA Button (Earned glow on hover) */
+/* Clean, crisp button with zero glow */
 .cta-primary-button {
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  padding: 14px 28px;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 15px;
-  transition: all 220ms var(--ease-spring);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--text-primary);
+  color: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  transition: opacity 150ms ease;
 }
 
 .cta-primary-button:hover {
-  opacity: 0.92;
-  box-shadow: 0 0 28px var(--accent-border);
-  transform: translateY(-2px);
+  opacity: 0.88;
 }
 
-/* Smooth custom scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -284,22 +189,9 @@
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--border-active);
+  border-radius: 2px;
 }
 
-/* One-time entry fade */
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in {
-  animation: fade-in 0.45s var(--ease-enter) forwards;
-}
-
-/* Prefer reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
