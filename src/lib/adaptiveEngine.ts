@@ -89,7 +89,31 @@ export function parseIntentClientSide(input: string): ParsedIntent {
   const isAI = /\b(ai|llm|ml|machine learning|agent|rag|nlp|computer vision|genai)\b/i.test(lower);
   const isBackend = /\b(backend|api|server|microservice|database|distributed|python backend)\b/i.test(lower);
   const isFrontend = /\b(frontend|ui|ux|web developer|react dev|client-side)\b/i.test(lower);
+  const isFullstack = /\b(full[\s-]?stack|mern|software engineer|swe|developer|web app|sde)\b/i.test(lower);
   const isFounding = seniority === 'Founding' || /\b(founding engineer|generalist|hacker)\b/i.test(lower);
+
+  const hasAnySignal =
+    detectedStack.size > 0 || isAI || isBackend || isFrontend || isFullstack || isFounding;
+
+  // Reject non-job / unrelated inputs (e.g. email addresses, URLs, random strings)
+  const looksLikeEmailOrUrl =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text) || /^https?:\/\/\S+$/i.test(text);
+
+  if (!hasAnySignal || looksLikeEmailOrUrl) {
+    return {
+      role: 'Unrecognized Query',
+      seniority: 'Mid',
+      companyStage: 'Growth / Scaleup',
+      tone: 'systematic & technical',
+      targetStack: [],
+      keyFocus: [],
+      intentSummary:
+        'No engineering role or tech stack keywords detected. Try a role (e.g. "Backend Engineer") or stack (e.g. "Python, FastAPI, React").',
+      sourceText: input,
+      confidence: 0,
+      isCustomQuery: false,
+    };
+  }
 
   if (isFounding) {
     role = 'Founding AI / Full-Stack Engineer';
@@ -101,7 +125,7 @@ export function parseIntentClientSide(input: string): ParsedIntent {
     role = 'Backend & API Engineer';
   } else if (isFrontend) {
     role = 'Frontend & UI Engineer';
-  } else if (detectedStack.has('React') || detectedStack.has('Node.js')) {
+  } else if (detectedStack.has('React') || detectedStack.has('Node.js') || isFullstack) {
     role = 'Full Stack (MERN / React / Node) Engineer';
   }
 
@@ -124,11 +148,13 @@ export function parseIntentClientSide(input: string): ParsedIntent {
   }
 
   const stackList = Array.from(detectedStack);
-  if (stackList.length === 0) {
-    stackList.push('React', 'Node.js', 'Python', 'FastAPI');
-  }
+  const stackSummary = stackList.length > 0 ? ` with expertise in ${stackList.slice(0, 3).join(', ')}` : '';
+  const intentSummary = `Recruiter seeking a ${seniority} ${role}${stackSummary}.`;
 
-  const intentSummary = `Recruiter seeking a ${seniority} ${role} with expertise in ${stackList.slice(0, 3).join(', ')}.`;
+  const confidence = Math.min(
+    0.99,
+    0.55 + stackList.length * 0.08 + (isAI || isBackend || isFrontend || isFullstack ? 0.15 : 0)
+  );
 
   return {
     role,
@@ -139,7 +165,7 @@ export function parseIntentClientSide(input: string): ParsedIntent {
     keyFocus,
     intentSummary,
     sourceText: input,
-    confidence: Math.min(0.99, 0.75 + stackList.length * 0.05 + (isAI || isBackend ? 0.1 : 0)),
+    confidence: Number(confidence.toFixed(2)),
     isCustomQuery: true,
   };
 }

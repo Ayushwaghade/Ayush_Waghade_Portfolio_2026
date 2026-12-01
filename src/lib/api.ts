@@ -7,6 +7,9 @@ export interface ParseIntentResponse {
   engine: string;
 }
 
+// Remember if the backend API is unreachable/404 in this session (e.g. static hosting)
+let backendUnavailable = false;
+
 /**
  * Attempts to parse intent via the Node.js backend.
  * Falls back to client-side heuristic engine in <10ms if server is offline or times out.
@@ -21,6 +24,17 @@ export async function parseIntent(queryText: string): Promise<ParseIntentRespons
       intent: defaultIntent,
       latencyMs: 1,
       engine: 'Client Instant Fallback',
+    };
+  }
+
+  const clientIntent = parseIntentClientSide(queryText);
+
+  // Skip network call if input is clearly not a role/JD (e.g. email/URL) or if backend already 404'd
+  if (backendUnavailable || clientIntent.confidence === 0) {
+    return {
+      intent: clientIntent,
+      latencyMs: Math.max(2, Math.round(performance.now() - startTime)),
+      engine: 'Client Instant Heuristic',
     };
   }
 
@@ -52,18 +66,20 @@ export async function parseIntent(queryText: string): Promise<ParseIntentRespons
         latencyMs,
         engine: engineName,
       };
+    } else if (res.status === 404 || res.status === 502 || res.status === 503) {
+      backendUnavailable = true;
     }
   } catch (err) {
     // Network error or abort -> graceful instant client fallback
+    backendUnavailable = true;
   }
 
   // Fallback to client-side parser
-  const clientIntent = parseIntentClientSide(queryText);
   const latencyMs = Math.max(2, Math.round(performance.now() - startTime));
   return {
     intent: clientIntent,
     latencyMs,
-    engine: 'Client Instant Fallback',
+    engine: 'Client Instant Heuristic',
   };
 }
 

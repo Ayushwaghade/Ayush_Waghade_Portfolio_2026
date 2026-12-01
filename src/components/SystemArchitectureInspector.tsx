@@ -14,6 +14,275 @@ interface ArchitectureSystem {
 
 const SYSTEMS: ArchitectureSystem[] = [
   {
+    id: 'klause',
+    name: 'KLAUSE',
+    subtitle: 'ReAct Agent & Model Failover Pipeline',
+    badge: 'AI & Intent Systems',
+    latency: '30s client timeout, 10-step loop budget',
+    flowSteps: [
+      {
+        step: '01',
+        title: 'Fast-Path & Complexity Routing',
+        desc: 'Checks deterministic shortcuts before loading full context; otherwise classifies complexity and selects Gemini (fast) or Nemotron (complex), preserving provider state on continuations.',
+        tech: 'Python / Brain',
+      },
+      {
+        step: '02',
+        title: 'Scoped Context & Tool Filtering',
+        desc: 'Loads active rules, desktop telemetry, last 15 SQLite turns, up to 8 ChromaDB RAG memories, and filters only relevant tool groups into the prompt.',
+        tech: 'SQLite / ChromaDB',
+      },
+      {
+        step: '03',
+        title: 'Model Ladder Execution',
+        desc: 'Calls the preferred model via a cached client; on 429, 503/504, or 404/403 errors, cools the failing model and cascades to the next healthy tier candidate.',
+        tech: 'Google GenAI / OpenAI SDK',
+      },
+      {
+        step: '04',
+        title: 'Tool Dispatch & UI Streaming',
+        desc: 'Validates structured JSON actions against AgentAction, executes browser, terminal, or OS macro tools, and streams step thoughts and observations to the frontend.',
+        tech: 'FastAPI / WebSockets',
+      },
+    ],
+    codeSnippet: {
+      language: 'python',
+      filename: 'app/core/model_ladder.py',
+      code: `models_to_try = cooldown_manager.get_active_ladder(tier, preferred_model=preferred_model)
+last_err: Optional[Exception] = None
+
+for model in models_to_try:
+    try:
+        kwargs: dict[str, Any] = {"model": model, "contents": contents}
+        if config is not None:
+            kwargs["config"] = config
+        return client.models.generate_content(**kwargs)
+    except Exception as e:
+        err_str = str(e)
+        last_err = e
+        if is_quota_error(err_str):
+            cooldown_manager.cool(model, COOLDOWN_QUOTA, "429 Quota Exhausted")
+        elif is_unavailable_error(err_str):
+            cooldown_manager.cool(model, COOLDOWN_UNAVAILABLE, "503/504 Service Unavailable")
+        elif is_gone_error(err_str):
+            cooldown_manager.cool(model, COOLDOWN_GONE, "404/403 Model Unavailable")`,
+    },
+    tradeoffs: [
+      {
+        decision: 'Cross-model ladder failover instead of exponential backoff on a single model',
+        rationale:
+          'Google AI Studio enforces quotas per model family, so cascading immediately to an uncooled sibling model avoids waiting out multi-minute 429 windows.',
+        alternative:
+          'Single-model exponential backoff retries, which stall user requests until the rate-limit window resets.',
+      },
+      {
+        decision: 'Scoped ~4k–14k token prompts for Gemini vs. full codebase injection for Nemotron',
+        rationale:
+          'Omitting raw codebase dumps on Gemini keeps ReAct step latency low and avoids unnecessary token consumption, reserving full-repo context for complex Nemotron turns.',
+        alternative:
+          'Sending the full repository on every ReAct step, which increases latency and risks exhausting free-tier token-per-minute limits.',
+      },
+    ],
+  },
+  {
+    id: 'industrialverse-ai',
+    name: 'IndustrialVerse AI',
+    subtitle: 'Sequential Multi-Agent & Physics-Grounded Digital Twin',
+    badge: 'AI & Digital Twin Systems',
+    latency: '4-stage chained LLM + deterministic physics engine',
+    flowSteps: [
+      {
+        step: '01',
+        title: 'Log Parsing & Spec Evaluation',
+        desc: 'Extracts sensor metrics from CSV, JSON, or PDF logs and evaluates floor/ceiling breaches against rated machine parameters to compute a 12–98 health score.',
+        tech: 'Pandas / PyMuPDF / spec_comparator_service.py',
+      },
+      {
+        step: '02',
+        title: 'Dynamic RAG Context Retrieval',
+        desc: 'Builds a semantic query from flagged WARNING/CRITICAL parameters and retrieves prior HITL operator corrections and historical failure records.',
+        tech: 'ChromaDB / LangChain / Gemini Embeddings',
+      },
+      {
+        step: '03',
+        title: '4-Stage Chained AI Pipeline',
+        desc: 'Executes Failure Prediction, Root Cause Analysis, Maintenance Planning, and Cost Modeling sequentially so each stage inherits the upstream JSON verdict.',
+        tech: 'FastAPI / Gemini & NVIDIA NIM / pipeline_service.py',
+      },
+      {
+        step: '04',
+        title: 'Weibull Physics & 3D Twin Sync',
+        desc: 'Projects 7–180 day sensor drift and threshold breach milestones deterministically while mapping component risk scores onto interactive WebGL meshes.',
+        tech: 'Python Physics Engine / Three.js / React Three Fiber',
+      },
+    ],
+    codeSnippet: {
+      language: 'python',
+      filename: 'backend/services/pipeline_service.py',
+      code: `readings_text = _format_readings_prompt_section(annotated_readings, machine.rated_parameters)
+rag_query = build_dynamic_rag_query(machine.machine_type, annotated_readings)
+rag_context = query_rag_context(rag_query, machine_type=machine.machine_type, n_results=3)
+
+failure_output = run_stage_failure(machine_info, readings_text, rag_context, log_text, provider=active_provider)
+failure_output["health_score"] = health_score
+failure_output["model_used"] = model_label
+
+rca_output = run_stage_root_cause(machine_info, readings_text, rag_context, failure_output, log_text=log_text, provider=active_provider)
+rca_output["model_used"] = model_label
+
+maintenance_output = run_stage_maintenance(machine_info, rca_output, provider=active_provider)
+maintenance_output["model_used"] = model_label
+
+cost_output = run_stage_cost(machine_info, maintenance_output, failure_output, provider=active_provider)
+cost_output["model_used"] = model_label`,
+    },
+    tradeoffs: [
+      {
+        decision: 'Sequential 4-stage chained LLM pipeline over a single monolithic prompt or independent parallel agents',
+        rationale: 'Injecting Stage 1 failure modes into Stage 2 RCA, then into Stage 3 maintenance tasks and Stage 4 downtime costs keeps every tab logically consistent.',
+        alternative: 'Single-shot or parallel independent prompts, which often produce mismatched failure modes, repair steps, and cost estimates.',
+      },
+      {
+        decision: 'Deterministic Python Weibull wear engine over LLM-generated multi-day telemetry forecasts',
+        rationale: 'Produces repeatable 7–180 day degradation curves and exact threshold-breach milestones locally with zero LLM token usage.',
+        alternative: 'Generating daily sensor arrays via an LLM, which is slower, non-deterministic, and expensive at 30–180 day horizons.',
+      },
+    ],
+  },
+  {
+    id: 'wearwise',
+    name: 'WearWise',
+    subtitle: 'Two-Pass Gemini Stylist & 3-Tier Self-Growing Cache',
+    badge: 'Full-Stack AI & Data Pipeline',
+    latency: '3s live-scrape timeout with slug-indexed MongoDB cache',
+    flowSteps: [
+      {
+        step: '01',
+        title: 'Query Intent Generation',
+        desc: 'Gemini converts user budget, occasion, gender, mood, and color inputs into targeted category search slugs.',
+        tech: '@google/genai (Gemini)',
+      },
+      {
+        step: '02',
+        title: '3-Tier Candidate Retrieval',
+        desc: 'Queries slug-indexed MongoDB first, falls back to parallel live Myntra scrapes (auto-cached via bulkWrite upsert), then fuzzy local fallback.',
+        tech: 'Mongoose / Axios',
+      },
+      {
+        step: '03',
+        title: 'Grounded Outfit Selection',
+        desc: 'Deduplicates brands, formats candidates into item_id catalog lines, and prompts Gemini to assemble budget-compliant outfits.',
+        tech: 'styleEngine.js',
+      },
+      {
+        step: '04',
+        title: 'Hydration & Proxy Delivery',
+        desc: 'Maps selected item_ids back to full product metadata, enforces budget post-filtering, and rewrites image URLs through /api/image-proxy.',
+        tech: 'Express / React',
+      },
+    ],
+    codeSnippet: {
+      language: 'javascript',
+      filename: 'services/styleEngine.js',
+      code: `    // Tier 1: Check Database / Slug Cache first (ultra-fast < 5ms)
+    let scraped = await getProductsBySlug(step.slug, gender, 15);
+
+    if (!scraped || scraped.length === 0) {
+      // Tier 2: Live scrape with short 3s timeout and 0 retries
+      scraped = await fetchMyntraLive(step.slug, 15, 0);
+      if (scraped && scraped.length > 0) {
+        autoCacheProducts(scraped, step.slug, gender, mappedCategory).catch(() => {});
+      } else {
+        // Tier 3: Generic text-search fallback on all local products
+        const localProducts = await getLocalProducts(gender);
+        scraped = searchLocalFallback(localProducts, step.category, step.slug, gender);
+      }
+    }`,
+    },
+    tradeoffs: [
+      {
+        decision: 'Self-growing MongoDB slug cache + 3-tier fallback over live-only scraping',
+        rationale: 'Cloud hosts frequently get blocked by e-commerce anti-bot protections and live scraping adds latency; caching scraped items by searchSlugs with unique productUrl upserts lets local runs populate a reusable production catalog.',
+        alternative: 'Live scraping on every request, which fails when upstream blocks datacenter IPs and increases response latency.',
+      },
+      {
+        decision: 'Two-pass LLM pipeline with catalog ID hydration over single-pass open-ended generation',
+        rationale: 'Passing numbered catalog items (item_1..item_n) forces Gemini to pick real, in-stock products with verified prices so budget totals and buy links remain accurate.',
+        alternative: 'Single-pass text generation, which risks hallucinated product names, broken URLs, and inaccurate price sums.',
+      },
+    ],
+  },
+  {
+    id: 'telestore',
+    name: 'TeleStore',
+    subtitle: 'Encrypted MTProto Chunk Storage & Range Streaming Engine',
+    badge: 'Storage & Streaming Systems',
+    latency: '150MB in-memory LRU cache + next-chunk prefetching',
+    flowSteps: [
+      {
+        step: '01',
+        title: 'Chunked Upload & Checksum',
+        desc: 'Client computes a streaming SHA-256 hash and uploads 5MB (video) or 50MB (default) chunks under a resumable UploadSession.',
+        tech: 'React + TypeScript + SHA-256',
+      },
+      {
+        step: '02',
+        title: 'AES-256-GCM Encryption',
+        desc: 'Each chunk buffer is encrypted with a random 12-byte IV and 16-byte auth tag before leaving the backend.',
+        tech: 'Node.js crypto (aes-256-gcm)',
+      },
+      {
+        step: '03',
+        title: 'MTProto Storage & Indexing',
+        desc: 'Encrypted chunks are uploaded to Telegram via MTProto while chunk IDs, IVs, and folder metadata are indexed in MongoDB.',
+        tech: 'GramJS (telegram) + MongoDB',
+      },
+      {
+        step: '04',
+        title: 'Range Streaming & LRU Cache',
+        desc: 'Download and video Range requests check the 150MB LRU cache first; cache misses fetch, decrypt, cache, and prefetch the next chunk.',
+        tech: 'Express HTTP Range + ChunkCache',
+      },
+    ],
+    codeSnippet: {
+      language: 'javascript',
+      filename: 'telestore-backend/src/utils/chunkCache.js',
+      code: `get(key) {
+  if (!this.cache.has(key)) return null;
+  const entry = this.cache.get(key);
+  this.cache.delete(key);
+  this.cache.set(key, entry);
+  return entry.buffer;
+}
+
+set(key, buffer) {
+  while (this.currentSize + buffer.length > this.maxSize && this.cache.size > 0) {
+    const oldestKey = this.cache.keys().next().value;
+    this.currentSize -= this.cache.get(oldestKey).buffer.length;
+    this.cache.delete(oldestKey);
+  }
+  this.cache.set(key, { buffer, cachedAt: Date.now() });
+  this.currentSize += buffer.length;
+}`,
+    },
+    tradeoffs: [
+      {
+        decision: '5MB chunks for video files vs. 50MB chunks for all other files',
+        rationale:
+          'Smaller 5MB video chunks reduce seek latency, memory spikes, and wasted bandwidth during HTTP Range requests, while 50MB chunks minimize Telegram API round-trips for bulk documents and archives.',
+        alternative:
+          'A uniform 50MB chunk size across all MIME types, which forces downloading and decrypting up to 50MB before serving a small video seek offset.',
+      },
+      {
+        decision: 'Bounded 150MB in-memory Map-based LRU cache with in-flight deduplication',
+        rationale:
+          'Fits comfortably inside 512MB free-tier Node containers with zero external dependencies while preventing duplicate Telegram fetches when concurrent Range requests hit the same chunk.',
+        alternative:
+          'External Redis caching or unencrypted local disk caching, which adds deployment overhead or risks persisting decrypted user data on disk.',
+      },
+    ],
+  },
+  {
     id: 'codeinterview',
     name: 'CodeInterview',
     subtitle: 'Real-time multi-party code editor synchronization',
@@ -83,140 +352,10 @@ io.on('connection', (socket: Socket) => {
       },
     ],
   },
-  {
-    id: 'klause',
-    name: 'KLAUSE',
-    subtitle: 'Desktop AI assistant with 10-intent routing & vector memory',
-    badge: 'AI & Intent Systems',
-    latency: '< 300ms pipeline dispatch',
-    flowSteps: [
-      {
-        step: '01',
-        title: 'Multimodal Input Capture',
-        desc: 'Receives user query through speech-to-text, text prompt, or screen frame capture.',
-        tech: 'Python / Whisper / OpenCV',
-      },
-      {
-        step: '02',
-        title: 'Vector Memory Recall',
-        desc: 'Queries local FAISS vector index to pull the 3 most relevant user preferences and historical sessions.',
-        tech: 'FAISS / SentenceTransformers',
-      },
-      {
-        step: '03',
-        title: 'Few-Shot Intent Classification',
-        desc: 'Gemini model parses input against memory context to produce a structured JSON intent with schema validation.',
-        tech: 'Gemini API / Pydantic',
-      },
-      {
-        step: '04',
-        title: 'Async Module Dispatch',
-        desc: 'FastAPI async worker routes payload to the target tool registry (Desktop Automation, Code Assistant, or Memory).',
-        tech: 'FastAPI / SQLite WAL',
-      },
-    ],
-    codeSnippet: {
-      language: 'python',
-      filename: 'core/dispatcher.py',
-      code: `# Async Intent-Planner-Dispatcher Pipeline
-async def dispatch_command(query: str, session_ctx: UserContext) -> ActionResponse:
-    # 1. Semantic memory recall from local FAISS vector index
-    query_vector = embedding_model.encode([query])
-    relevant_memories = faiss_index.search(query_vector, top_k=3)
-    
-    # 2. Structured intent classification with context
-    intent_spec = await gemini_client.classify_intent(
-        prompt=query,
-        user_context=relevant_memories,
-        allowed_domains=MODULE_REGISTRY.keys()
-    )
-    
-    # 3. Non-blocking asynchronous tool execution
-    executor = MODULE_REGISTRY.get(intent_spec.category)
-    return await executor.execute(intent_spec.parameters)`,
-    },
-    tradeoffs: [
-      {
-        decision: 'Local FAISS index + SQLite WAL mode over cloud vector DB',
-        rationale: 'Enables offline desktop operation with zero external network latency and <10ms local vector lookups.',
-        alternative: 'Pinecone or Weaviate cloud databases (adds 120ms roundtrip network latency and API cost per query).',
-      },
-      {
-        decision: 'Deterministic fallback heuristics alongside LLM classification',
-        rationale: 'Common system commands (volume, app launches) execute in <5ms without consuming LLM API calls.',
-        alternative: 'Routing all commands through LLM prompts (costly and unreliable for basic desktop triggers).',
-      },
-    ],
-  },
-  {
-    id: 'nexusrag',
-    name: 'NexusRAG',
-    subtitle: 'Hybrid BM25 + dense neural retrieval pipeline',
-    badge: 'Applied Information Retrieval',
-    latency: '< 120ms retrieval latency',
-    flowSteps: [
-      {
-        step: '01',
-        title: 'Dual Query Ingestion',
-        desc: 'Incoming technical query simultaneously tokenized for lexical BM25 and embedded via sentence-transformers.',
-        tech: 'FastAPI / Tokenizers',
-      },
-      {
-        step: '02',
-        title: 'Parallel Index Query',
-        desc: 'Queries sparse lexical index and dense Qdrant collection concurrently to capture keywords and semantic nuances.',
-        tech: 'Qdrant / BM25 Sparse',
-      },
-      {
-        step: '03',
-        title: 'Cross-Encoder Reranking',
-        desc: 'Top 25 combined candidates scored with a cross-encoder model to filter semantic drift and hallucination.',
-        tech: 'Cross-Encoder / PyTorch',
-      },
-      {
-        step: '04',
-        title: 'Context Assembly & Citations',
-        desc: 'Compresses context into token budget with strict document citation anchors for LLM synthesis.',
-        tech: 'Gemini / Context Compressor',
-      },
-    ],
-    codeSnippet: {
-      language: 'python',
-      filename: 'retrieval/hybrid_search.py',
-      code: `# Hybrid Sparse-Dense Retrieval with Cross-Encoder Scoring
-async def search_hybrid(query: str, top_k: int = 5) -> List[DocumentChunk]:
-    dense_vec = await embedder.encode_async(query)
-    sparse_vec = bm25_encoder.encode(query)
-    
-    # Concurrent hybrid query via Qdrant
-    raw_hits = await qdrant.query_points(
-        collection_name="tech_docs",
-        query=sparse_vec,
-        using="bm25",
-        prefetch=[Prefetch(query=dense_vec, using="dense", limit=25)]
-    )
-    
-    # Re-rank candidates using cross-encoder
-    reranked = cross_encoder.rerank(query=query, documents=raw_hits, top_n=top_k)
-    return reranked`,
-    },
-    tradeoffs: [
-      {
-        decision: 'Two-stage hybrid retrieval (sparse + dense) over pure vector search',
-        rationale: 'Pure dense vector search struggles on exact product codes, function names, and error codes; BM25 guarantees keyword match.',
-        alternative: 'Pure dense vector search (misses critical exact-string technical identifiers).',
-      },
-      {
-        decision: 'Cross-encoder reranker on top-25 instead of entire index',
-        rationale: 'Cross-encoders are compute-intensive; running them on a pre-filtered top-25 achieves 94%+ precision within 80ms.',
-        alternative: 'Running cross-encoders over all candidate chunks (prohibitively slow for production requests).',
-      },
-    ],
-  },
 ];
 
 export const SystemArchitectureInspector: React.FC = () => {
-  const [selectedSystemId, setSelectedSystemId] = useState<string>('codeinterview');
+  const [selectedSystemId, setSelectedSystemId] = useState<string>('klause');
   const [activeTab, setActiveTab] = useState<'flow' | 'code' | 'tradeoffs'>('flow');
 
   const system = SYSTEMS.find((s) => s.id === selectedSystemId) || SYSTEMS[0];
@@ -240,7 +379,7 @@ export const SystemArchitectureInspector: React.FC = () => {
         </div>
 
         {/* System Selector Buttons */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
           {SYSTEMS.map((s) => {
             const isSelected = s.id === system.id;
             return (

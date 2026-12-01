@@ -18,12 +18,15 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
   const scoreMap = new Map<string, ProjectScore>();
   scores.forEach((s) => scoreMap.set(s.projectId, s));
 
-  // Sort projects according to active AI scores
-  const sortedProjects = [...projects].sort((a, b) => {
-    const scoreA = scoreMap.get(a.id)?.score || 0;
-    const scoreB = scoreMap.get(b.id)?.score || 0;
-    return scoreB - scoreA;
-  });
+  // Sort projects by AI relevance score only when a custom query/preset is active;
+  // otherwise preserve the curated default order (KLAUSE #1).
+  const sortedProjects = intent.isCustomQuery
+    ? [...projects].sort((a, b) => {
+        const scoreA = scoreMap.get(a.id)?.score || 0;
+        const scoreB = scoreMap.get(b.id)?.score || 0;
+        return scoreB - scoreA;
+      })
+    : projects;
 
   const filteredProjects = sortedProjects.filter((p) => {
     if (filter === 'all') return true;

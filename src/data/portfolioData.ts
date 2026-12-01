@@ -17,7 +17,7 @@ export const portfolioData: ProfileData = {
       degree: 'B.E. in Information Technology',
       institution: 'Prof. Ram Meghe Institute of Technology and Research, Badnera',
       score: 'CGPA: 8.48',
-      period: 'Graduated',
+      period: '2023 – 2026',
     },
     {
       degree: 'Diploma in Computer Engineering',
@@ -119,64 +119,277 @@ export const portfolioData: ProfileData = {
     {
       id: 'klause',
       title: 'KLAUSE',
-      subtitle: 'Personal AI Engineering Assistant',
-      tagline: 'Modular desktop AI assistant with a 10-intent planner-dispatcher pipeline and local memory.',
+      subtitle: 'Autonomous Full-Stack AI Desktop Agent',
+      tagline:
+        'A multi-model ReAct agent that executes browser, terminal, file, and OS-level desktop tasks via a real-time React and FastAPI interface.',
       description:
-        'A modular desktop AI assistant spanning 10+ integrated capabilities (memory, desktop automation, voice, computer vision). Powered by a Gemini-driven intent-planner-dispatcher architecture routing commands across 10 distinct intent domains, backed by a persistent SQLite + FAISS vector memory layer.',
+        'KLAUSE solves the gap between chat-only LLMs and real workstation automation for developers and power users. A FastAPI backend runs a 10-step ReAct loop with deterministic fast-paths, multi-turn continuation state, and a thread-safe Gemini/Nemotron failover ladder, paired with a React, TypeScript, and Three.js control dashboard.',
       primaryDomain: 'ai-ml',
-      stack: ['Python', 'Gemini AI', 'FastAPI', 'SQLite', 'FAISS', 'Vector Search', 'Computer Vision'],
-      metrics: [
-        '10+ integrated desktop modules',
-        'Sub-300ms intent dispatch pipeline',
-        'FAISS vector memory semantic search',
+      stack: [
+        'Python',
+        'FastAPI',
+        'React',
+        'TypeScript',
+        'Tailwind CSS',
+        'Three.js',
+        'Google Gemini',
+        'NVIDIA Nemotron',
+        'ChromaDB',
+        'SQLite',
       ],
-      githubUrl: 'https://github.com/ayushwaghade/KLAUSE',
+      metrics: [
+        '21 modular tool suites covering browser, terminal, filesystem, scheduler, and OS desktop automation',
+        '26 automated pytest suites covering fast-path routing, continuation state, and scheduler sync',
+        '10-step ReAct execution budget per turn with persisted cross-turn state and automatic 429/503 model failover',
+      ],
+      githubUrl: 'https://github.com/Ayushwaghade/KLAUSE',
       featured: true,
       matchTags: [
-        'ai',
-        'llm',
-        'agents',
         'python',
         'fastapi',
-        'vector-db',
-        'faiss',
+        'react',
+        'typescript',
+        'websockets',
+        'ai-agents',
+        'react-loop',
         'gemini',
-        'nlp',
-        'intent',
-        'automation',
+        'chromadb',
         'rag',
+        'automation',
       ],
       adaptiveHighlights: [
         {
           domain: 'ai',
-          headline: 'Production AI Pipeline & Vector Memory',
+          headline: 'Fault-Tolerant Multi-Model Routing & ReAct Loop',
           summary:
-            'Engineered an autonomous intent-planner-dispatcher architecture that maps complex recruiter or developer requests into executable routines using Gemini AI and FAISS vector embeddings.',
+            'Routes requests across Google Gemini and NVIDIA Nemotron based on task complexity while preserving tool-call research across turn continuations.',
           bullets: [
-            'Architected a 10-domain intent classification pipeline using few-shot Gemini prompting and heuristic fallbacks.',
-            'Implemented semantic memory recall via FAISS vector indices alongside relational SQLite storage.',
-            'Built multimodal ingestion modules spanning real-time voice, vision, and system automation.',
+            'Implemented ModelCooldownManager in app/core/model_ladder.py with thread-safe per-model cooldowns (300s on 429 quota, 600s on 503/504, 21600s on 404/403) and cached genai.Client connection reuse.',
+            'Built a 10-step ReAct loop with deterministic fast-path bypasses (SHORTCUT_SAFE) and disk-persisted continuation state so multi-turn tasks retain prior observations and model selection.',
+          ],
+        },
+        {
+          domain: 'fullstack',
+          headline: 'Real-Time WebSocket Dashboard & Task Automation',
+          summary:
+            'Pairs a FastAPI + APScheduler backend with a React, TypeScript, Zustand, and Three.js frontend for live agent telemetry and cron task management.',
+          bullets: [
+            'Synchronized APScheduler cron jobs with a SQLite-backed Kanban task board, supporting natural-language schedule presets and live execution triggers.',
+            'Integrated ChromaDB semantic memory (RAG) alongside SQLite conversation history and a 3D Three.js visualizer in the React UI.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'industrialverse-ai',
+      title: 'IndustrialVerse AI',
+      subtitle: 'Predictive Maintenance & 3D Digital Twin',
+      tagline: 'Full-stack predictive maintenance platform combining spec-grounded telemetry parsing, ChromaDB RAG, a 4-stage sequential LLM pipeline, deterministic wear physics, and interactive Three.js 3D digital twins.',
+      description:
+        'Solves reactive industrial downtime and disconnected diagnostic alerts for plant engineers and maintenance teams. Built with a Next.js 16 + Three.js frontend and a FastAPI backend that compares CSV/JSON/PDF sensor logs against rated specs, runs Weibull degradation physics, and chains four LLM agents grounded by ChromaDB vector retrieval.',
+      primaryDomain: 'ai-ml',
+      stack: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Three.js',
+        'FastAPI',
+        'Python',
+        'SQLAlchemy',
+        'SQLite',
+        'ChromaDB',
+        'LangChain',
+      ],
+      metrics: [
+        'Indexes 601 vector embeddings across 3 ChromaDB collections (dataset_logs, hitl_corrections, machine_logs)',
+        'Calibrated across 10 industrial machine types with 3-stage sensor key matching for CSV, JSON, and PDF logs',
+        '4-stage chained diagnostic pipeline paired with a deterministic 7–180 day Weibull physics wear simulation',
+      ],
+      githubUrl: 'https://github.com/Ayushwaghade/IndustrialVerse_AI',
+      featured: true,
+      matchTags: [
+        'python',
+        'fastapi',
+        'nextjs',
+        'react',
+        'typescript',
+        'threejs',
+        'webgl',
+        'rag',
+        'chromadb',
+        'langchain',
+        'llm',
+        'multi-agent',
+        'sqlite',
+        'sqlalchemy',
+        'websockets',
+        'predictive-maintenance',
+        'digital-twin',
+      ],
+      adaptiveHighlights: [
+        {
+          domain: 'ai',
+          headline: 'Chained 4-Stage Diagnostic Pipeline with HITL Vector RAG',
+          summary:
+            'Orchestrates four sequential LLM stages (Failure Prediction -> Root Cause Analysis -> Maintenance Planning -> Cost Modeling) grounded in ChromaDB similarity search and operator feedback.',
+          bullets: [
+            'Queries two ChromaDB collections (hitl_corrections first, then dataset_logs filtered by machine_type) via GoogleGenerativeAIEmbeddings in vector_service.py.',
+            'Passes structured JSON outputs from each upstream stage into downstream prompts in pipeline_service.py with temperature=0.1 and deterministic schema fallbacks.',
+          ],
+        },
+        {
+          domain: 'fullstack',
+          headline: 'Telemetry Ingestion, Spec Comparator & 3D WebGL Twin',
+          summary:
+            'Connects multi-format log ingestion and a FastAPI/SQLAlchemy backend to an interactive Three.js digital twin that maps component risk scores onto 3D meshes.',
+          bullets: [
+            'Implements 3-stage sensor matching (exact -> unit-suffix stripped -> substring alias) in spec_comparator_service.py to score health (12.0–98.0) without crashing on mismatched headers.',
+            'Renders parametric pump, motor, turbine, and generic assemblies in MachineViewer3D.tsx using @react-three/fiber with dynamic risk-colored materials and HTML spatial annotations.',
           ],
         },
         {
           domain: 'backend',
-          headline: 'High-Throughput Async Execution via FastAPI',
+          headline: 'Deterministic Physics Engine & Multi-Tenant FastAPI Gateway',
           summary:
-            'Built a modular, asynchronous execution engine orchestrating concurrent system commands, memory retrieval, and external API calls with sub-300ms latency.',
+            'Separates numerical wear forecasting from LLM inference while persisting machine specs, log sessions, and operator corrections in SQLite.',
           bullets: [
-            'Leveraged FastAPI async worker routines for non-blocking intent dispatching.',
-            'Structured a clean modular plugin system allowing dynamic hot-loading of new tool modules.',
-            'SQLite WAL (Write-Ahead Logging) mode optimization for rapid local state persistence.',
+            'Computes 7–180 day degradation curves in physics_engine.py using a power-law wear progression (exponent 1.35) and sinusoidal diurnal variance without LLM calls.',
+            'Persists User, Machine (JSON rated_parameters), and LogSession records via SQLAlchemy ORM with CORS middleware and modular FastAPI routers.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'wearwise',
+      title: 'WearWise',
+      subtitle: 'Budget-Aware AI Outfit Stylist',
+      tagline: 'Generates complete, budget-enforced outfits from real e-commerce inventory using a two-pass Gemini pipeline and a self-growing MongoDB cache.',
+      description:
+        'WearWise solves the problem of assembling cohesive multi-piece outfits (topwear, bottomwear, footwear, accessories) under a strict INR budget ceiling. Built for shoppers who want styled looks backed by real product links and pricing, it pairs a React/TypeScript frontend with an Express backend, a two-pass Google Gemini styling engine, and a 3-tier slug-cached MongoDB + live Myntra scraper pipeline.',
+      primaryDomain: 'fullstack',
+      stack: [
+        'TypeScript',
+        'React',
+        'Vite',
+        'Tailwind CSS',
+        'Zustand',
+        'TanStack Query',
+        'Node.js',
+        'Express',
+        'MongoDB',
+        'Mongoose',
+        'Google Gemini (@google/genai)',
+      ],
+      metrics: [
+        'Self-growing MongoDB catalog seeded with 6,133 unique products across 90 search slugs (90/90 queries succeeded in seedDatabase.js)',
+        '3-tier product retrieval checking slug-indexed MongoDB cache before a 3s-timeout live Myntra scrape and local text fallback',
+        'Two-pass AI workflow supporting outfit generation, conversational chat refinement, seasonal color filtering, and slot-locked playground completion',
+      ],
+      githubUrl: 'https://github.com/Shejal-Jibhakate/WearWise',
+      featured: true,
+      matchTags: [
+        'typescript',
+        'react',
+        'nodejs',
+        'express',
+        'mongodb',
+        'mongoose',
+        'gemini',
+        'llm',
+        'zustand',
+        'tailwindcss',
+        'fullstack',
+      ],
+      adaptiveHighlights: [
+        {
+          domain: 'fullstack',
+          headline: '3-Tier Self-Growing Catalog & Proxy Architecture',
+          summary:
+            'Designed a decoupled React + Express system that eliminates cloud scraping blocks and image CORS issues while keeping product data fresh.',
+          bullets: [
+            'Implemented a 3-tier lookup in services/styleEngine.js that checks slug-indexed MongoDB records first, falls back to a 3s-timeout live Myntra scrape with fire-and-forget bulkWrite upserts on productUrl, and degrades to local text/JSON fallback.',
+            'Built a backend /api/image-proxy endpoint alongside Zustand state management, TanStack Query caching, and user-namespaced localStorage persistence for saved outfits.',
           ],
         },
         {
-          domain: 'startup',
-          headline: '0-to-1 Desktop Product Execution',
+          domain: 'ai',
+          headline: 'Two-Pass Grounded Gemini Outfit Assembly',
           summary:
-            'Shipped an end-to-end multi-modal desktop product from scratch, demonstrating rapid autonomous prototyping, technical architecture, and resilient error recovery.',
+            'Replaced unconstrained LLM product hallucination with a two-pass Gemini pipeline grounded against deduplicated catalog candidates.',
           bullets: [
-            'Turned an ambitious agent concept into a fully functional 10-module desktop software.',
-            'Designed resilient fallbacks when network or LLM endpoints experience latency.',
+            'Pass 1 (generateAISearchQueries) translates gender, occasion, mood, color, and budget into targeted category search slugs; Pass 2 selects outfits from a compact token-efficient catalog ID map.',
+            'Enforces brand diversity via deduplicateBrands (capped per brand/category), injects seasonal color, body-shape, and fabric constraints, and post-filters hydrated outfits against the INR budget.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'telestore',
+      title: 'TeleStore',
+      subtitle: 'Encrypted Cloud Storage Over Telegram MTProto',
+      tagline:
+        'A Google Drive–style cloud storage platform that chunks, encrypts, and stores files on Telegram MTProto with HTTP Range streaming and LRU caching.',
+      description:
+        "TeleStore eliminates traditional cloud object-storage costs by using Telegram's MTProto API as a chunked blob store backed by MongoDB metadata. Built for users seeking self-hosted, encrypted file management, it pairs a React/TypeScript Drive interface with an Express backend supporting resumable uploads, AES-256-GCM chunk encryption, and buffered video streaming.",
+      primaryDomain: 'fullstack',
+      stack: [
+        'React',
+        'TypeScript',
+        'Node.js',
+        'Express',
+        'MongoDB',
+        'Telegram MTProto',
+      ],
+      metrics: [
+        'Adaptive chunking: 5MB chunks for video Range seeking, 50MB chunks for general files',
+        'Bounded 150MB in-memory LRU chunk cache with in-flight download deduplication',
+        'AES-256-GCM per-chunk encryption with 12-byte random IVs and 16-byte auth tags',
+      ],
+      githubUrl: 'https://github.com/Ayushwaghade/TeleStore',
+      featured: true,
+      matchTags: [
+        'typescript',
+        'react',
+        'nodejs',
+        'express',
+        'mongodb',
+        'mongoose',
+        'mtproto',
+        'encryption',
+        'streaming',
+        'caching',
+        'jwt',
+        'tailwind',
+      ],
+      adaptiveHighlights: [
+        {
+          domain: 'fullstack',
+          headline: 'Resumable Drive UI with Streaming Media Previews',
+          summary:
+            'Built a full-featured Drive workspace in React and TypeScript backed by a REST API for uploads, folder hierarchies, sharing, and trash recovery.',
+          bullets: [
+            'Implemented chunked, resumable uploads tracked via UploadSession models with client-side streaming SHA-256 checksums.',
+            'Added image prefetching, HTML5 video Range streaming, public share links, and a UI network-throttle selector (Fast 3G, Slow 3G, 2G, Offline) to compare cache hits vs. misses.',
+          ],
+        },
+        {
+          domain: 'backend',
+          headline: 'Encrypted Chunk Pipeline & Scheduled Lifecycle Management',
+          summary:
+            'Engineered an Express and MongoDB backend that orchestrates chunk encryption, MTProto storage, audit logging, and automated cleanup.',
+          bullets: [
+            'Encrypted every file chunk server-side with AES-256-GCM before dispatching to Telegram MTProto, storing only chunk references, IVs, and metadata in MongoDB.',
+            'Built per-file activity audit logging (FileActivity) and a scheduled background purge service that permanently deletes expired Trash chunks after 30 days.',
+          ],
+        },
+        {
+          domain: 'systems',
+          headline: 'HTTP Range Streaming with Bounded LRU Caching',
+          summary:
+            'Designed a memory-bounded chunk cache and prefetching layer to serve byte-range video requests without overwhelming Telegram or host RAM.',
+          bullets: [
+            'Capped the shared LRU ChunkCache at 150MB (safe for 512MB server instances) with automatic oldest-entry eviction and in-progress promise deduplication.',
+            'Triggered background next-chunk prefetching during video playback and scoped artificial bandwidth-throttling delays strictly to cache misses.',
           ],
         },
       ],
@@ -294,157 +507,6 @@ export const portfolioData: ProfileData = {
         },
       ],
     },
-    {
-      id: 'nexusrag',
-      title: 'NexusRAG',
-      subtitle: 'Enterprise Hybrid Vector Retrieval & RAG System',
-      tagline: 'High-precision hybrid retrieval combining sparse BM25 with dense vector embeddings and cross-encoder reranking.',
-      description:
-        'A production-grade RAG pipeline capable of sub-120ms retrieval across 500k+ enterprise technical documents. Features sparse-dense hybrid vector indexing, multi-stage contextual compression, and automated factual groundness verification using Gemini models.',
-      primaryDomain: 'ai-ml',
-      stack: ['Python', 'FastAPI', 'Qdrant', 'Gemini AI', 'Rerankers', 'Docker'],
-      metrics: [
-        'Sub-120ms hybrid vector retrieval',
-        '94.2% factual recall accuracy',
-        'Multi-stage cross-encoder reranking',
-      ],
-      githubUrl: 'https://github.com/ayushwaghade/NexusRAG',
-      featured: true,
-      matchTags: [
-        'ai',
-        'rag',
-        'llm',
-        'vector-db',
-        'fastapi',
-        'python',
-        'embeddings',
-        'reranking',
-        'search',
-      ],
-      adaptiveHighlights: [
-        {
-          domain: 'ai',
-          headline: 'High-Precision Sparse & Dense Vector Search',
-          summary:
-            'Engineered an enterprise hybrid retrieval architecture integrating dense vector search with lexical BM25 heuristics to minimize hallucination rates.',
-          bullets: [
-            'Built bidirectional semantic search pipeline querying Qdrant collections under 120ms latency.',
-            'Implemented cross-encoder re-ranking stage achieving 94.2% top-3 answer recall accuracy.',
-            'Integrated streaming token generation with strict citations and factual groundness validation.',
-          ],
-        },
-        {
-          domain: 'backend',
-          headline: 'High-Throughput Asynchronous Ingestion Pipeline',
-          summary:
-            'Designed scalable background document chunking, tokenization, and embedding pipelines capable of ingesting massive corpus updates.',
-          bullets: [
-            'Constructed async ingestion worker pool in Python/FastAPI for parallel document ingestion.',
-            'Optimized chunk boundary parsing preserving syntactic code and table context.',
-          ],
-        },
-      ],
-    },
-    {
-      id: 'devpulse',
-      title: 'DevPulse',
-      subtitle: 'Real-Time Telemetry & Event Streaming Platform',
-      tagline: 'Developer observability platform processing 10k+ live system events/sec via WebSockets and React visualization.',
-      description:
-        'A distributed real-time telemetry streaming application giving engineering teams instant visibility into microservice health, latency percentiles, and error spikes. Built with a Node.js event broker and a virtualized high-frequency React dashboard.',
-      primaryDomain: 'fullstack',
-      stack: ['React', 'TypeScript', 'Node.js', 'WebSockets', 'PostgreSQL', 'Tailwind'],
-      metrics: [
-        '10k+ events/sec ingestion throughput',
-        'Sub-35ms live chart streaming',
-        'Zero-drop client reconnect buffer',
-      ],
-      githubUrl: 'https://github.com/ayushwaghade/DevPulse',
-      featured: true,
-      matchTags: [
-        'fullstack',
-        'realtime',
-        'websockets',
-        'react',
-        'typescript',
-        'nodejs',
-        'telemetry',
-        'observability',
-        'dashboards',
-      ],
-      adaptiveHighlights: [
-        {
-          domain: 'fullstack',
-          headline: 'High-Frequency Canvas & SVG Virtualized Dashboards',
-          summary:
-            'Architected smooth 60fps charting interfaces rendering continuous high-throughput event feeds without frame dropping or browser memory leaks.',
-          bullets: [
-            'Engineered virtualized canvas rendering pipeline handling 10,000 live data points concurrently.',
-            'Built bidirectional WebSocket event multiplexing with room filtering and delta payloads.',
-          ],
-        },
-        {
-          domain: 'systems',
-          headline: 'Fault-Tolerant Distributed Stream Ingestion',
-          summary:
-            'Designed resilient streaming backend handling traffic bursts, client disconnections, and real-time state synchronization.',
-          bullets: [
-            'Implemented ring-buffer memory queue to prevent message loss during transient network disconnects.',
-            'Configured automated reconnect backoff heuristics with instant state reconciliation.',
-          ],
-        },
-      ],
-    },
-    {
-      id: 'omniagent',
-      title: 'OmniAgent',
-      subtitle: 'Autonomous Multimodal Web Workflow Automation Agent',
-      tagline: 'Self-healing browser automation agent navigating dynamic web applications via visual DOM grounding and Gemini 1.5 Pro.',
-      description:
-        'An autonomous AI agent that accepts high-level human instructions and operates web applications through computer vision and headless browser automation. Automatically adapts to UI changes, dynamic SPAs, and modal overlays using few-shot vision planning.',
-      primaryDomain: 'ai-ml',
-      stack: ['Python', 'Playwright', 'Gemini AI', 'FastAPI', 'Redis'],
-      metrics: [
-        'Vision-guided DOM locator recovery',
-        '99.1% step task completion rate',
-        'Sub-800ms per agent reasoning step',
-      ],
-      githubUrl: 'https://github.com/ayushwaghade/OmniAgent',
-      featured: true,
-      matchTags: [
-        'ai',
-        'agents',
-        'automation',
-        'gemini',
-        'python',
-        'playwright',
-        'computer-vision',
-        'fastapi',
-      ],
-      adaptiveHighlights: [
-        {
-          domain: 'ai',
-          headline: 'Multimodal Vision-Language Action Planning',
-          summary:
-            'Pioneered visual DOM grounding routines that allow autonomous agents to interact with dynamic modern web applications even when class names change.',
-          bullets: [
-            'Paired Playwright viewport screenshots with DOM tree hierarchy parsing for robust visual grounding.',
-            'Engineered few-shot self-correcting error recovery loops when web pages throw unexpected popups.',
-            'Achieved sub-800ms reasoning latencies by caching accessibility trees and visual embeddings.',
-          ],
-        },
-        {
-          domain: 'startup',
-          headline: '0-to-1 Autonomous Workflow Automation Platform',
-          summary:
-            'Engineered an extensible agent execution harness supporting multi-step robotic process automation for repetitive developer workflows.',
-          bullets: [
-            'Structured modular action dispatching supporting clicks, keystrokes, form submissions, and data extraction.',
-            'Built headless Dockerized runtime enabling parallel sandboxed agent workers.',
-          ],
-        },
-      ],
-    },
   ],
 
   experience: [
@@ -456,7 +518,7 @@ export const portfolioData: ProfileData = {
       location: 'Nagpur, India',
       bullets: [
         'Built AI-powered admin modules including a call log tracking system for 50+ employees, eliminating manual call-logging overhead.',
-        'Developed interactive dashboards visualizing real-time operational performance metrics and sales trends, cutting weekly executive reporting time.',
+        'Developed interactive dashboards visualizing real-time operational performance metrics and sales trends, cutting weekly executive reporting time by ~5 hrs/week.',
         'Collaborated with senior engineers on data preprocessing pipelines and model evaluation workflows using Python, NumPy, and Pandas.',
       ],
       skills: ['Python', 'Machine Learning', 'NumPy', 'Pandas', 'Data Dashboards', 'AI Automation'],
@@ -469,8 +531,8 @@ export const portfolioData: ProfileData = {
       period: 'Mar – Apr 2025',
       location: 'Remote',
       bullets: [
-        'Developed a production full-stack web application delivering daily stock market calls and actionable investment insights to subscribed clients.',
-        'Built modular React.js frontend interfaces and optimized Node.js/Express.js backend endpoints, reducing average page load time.',
+        'Developed a production full-stack web application delivering daily stock market calls and actionable investment insights, serving 200+ daily subscribed retail clients.',
+        'Built modular React.js frontend interfaces and optimized Node.js/Express.js backend endpoints, reducing average page load time by 40%.',
         'Integrated real-time financial updates and dynamic subscription filters with clean RESTful API contracts.',
       ],
       skills: ['React.js', 'Node.js', 'Express.js', 'REST APIs', 'State Management', 'Full Stack'],
